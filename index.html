@@ -6,7 +6,7 @@
 <title>Pasha Shamshin — AI Motion Designer &amp; CGI Artist</title>
 <meta name="description" content="Pasha Shamshin designs motion for brands, digital billboards and live events. AI video, 3D animation and CGI. Selected work for Vissol, WB Bank and Wildberries." />
 <meta property="og:title" content="Pasha Shamshin — AI Motion Designer &amp; CGI Artist" />
-<meta property="og:image" content="https://psshamshin.ru/covers/252102249.jpg" />
+<meta property="og:image" content="https://psshamshin.ru/covers/showreel.jpg" />
 <meta property="og:description" content="AI video, product animation and CGI for brands and large-format displays." />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAtklEQVR4nO2XQQ7FIAgFxZtxMuLJ8Gb+FUapaJPf0g0vcYGknYk1bYV0TVvMPRkYi+wMvzCy1fCSyHrCWwI+gvfoPRACIRACIbBNa/Y7i5nfFRD4SkLglgQR/SegoWOtoboWuCVx/Bbslr3WavYQcQktpUz1cQUAwJxHRBO+gula0u6MMbrHzH2sriWi3b3vCYiE1bPgpxH/AyEQAiGQkzqrOQdkBb6QgJTmR+Ap0Vl6D3hITIwfCyOMiOL9q2MAAAAASUVORK5CYII=">
@@ -206,6 +206,18 @@
   }
   @media(max-width:380px){.brand .logo{display:none}.actions .pill{font-size:9px;padding:8px}.actions{right:8px}.brand{left:8px}.actions .pill{letter-spacing:0;padding:8px 6px}.about .profile-head{gap:11px}.about .sub{font-size:9px}.about .photo{width:55px;height:55px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#film {margin:auto;background:#0a0b0d;color:#ecede9;border:0;width:min(95vw,1460px);max-width:100%;max-height:96dvh;padding:0 2vw 20px;font-family:"Space Grotesk",sans-serif;overscroll-behavior:contain}
+#film::backdrop{background:rgba(5,6,8,.95)}
+#film .bar,#film footer{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#film .bar{padding:9px 0}
+#film h2{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em}
+#film button{border:0;background:transparent;color:inherit;font:32px/1 sans-serif;width:44px;height:44px}
+#film video{display:block;width:100%;max-height:calc(95dvh - 180px);object-fit:contain;aspect-ratio:16/9;background:#000}
+#film footer{margin-top:16px;flex-wrap:wrap}
+#film p{max-width:62ch;line-height:1.45;font-size:clamp(15px,1.25vw,19px)}
+#film a{color:#c2ff50;text-decoration:none;padding:9px 0;font-weight:600}
+#film #bank{color:#eee;font-size:14px}
+@media(max-height:500px){#film video{max-height:70dvh}#film .bar{padding:0}}
 </style>
 </head>
 <body>
@@ -226,7 +238,7 @@
     <span class="wm" id="wm"><b id="wmName">PASHA SHAMSHIN</b><i id="wmRole">AI Motion Designer</i></span>
   </div>
   <div class="ui actions">
-    <a class="pill reel" id="reel" href="https://vimeo.com/1206288566" target="_blank" rel="noopener">WB Bank Reel</a>
+    <a class="pill reel" id="reel" href="#showreel">Showreel</a>
     <button class="pill glass" id="contactBtn" type="button">Contact ↗</button>
   </div>
 
@@ -296,12 +308,48 @@
       </div>
     </div>
   </div>
+<dialog id="film" aria-labelledby="filmTitle">
+  <div class="bar"><h2 id="filmTitle"></h2><button type="button" aria-label="Close">×</button></div>
+  <video controls playsinline preload="metadata"></video>
+  <footer><p></p><a id="bank" href="https://vimeo.com/1206288566" target="_blank" rel="noopener">WB Bank / Vimeo</a><a id="nextFilm"></a></footer>
+</dialog>
+<script>
+(()=>{
+ const films=[
+ ['showreel','Showreel 2026','32 seconds of AI video, 3D product films and motion for outdoor screens and live events.','32 секунды работ с ИИ, продуктовой 3D-анимации, наружной рекламы и графики для сцены.'],
+ ['books','WB Books','Three covers, three worlds. I combined AI-generated motion with the original artwork to keep each title legible.','Три книги, три мира. Я совместил сгенерированные с помощью ИИ сцены с оригиналами обложек, чтобы сохранить читаемость названий.'],
+ ['stage','WB Bank / Myteam','A mirrored animation for two stage screens, followed by a sequence rebuilt from my presentation artwork for public viewing.','Синхронная анимация для двух экранов WB Банка. Второй фрагмент я заново собрал из иллюстраций для выступления руководителя, убрав внутренние данные.'],
+ ['wardrobe','The Wardrobe','One camera angle, a changing collection. Each outfit takes its turn in the light as the wardrobe opens.','Камера остается на месте. Дверцы открываются, свет внутри шкафа выделяет силуэт, а за ним появляется следующая модель.']];
+ const d=document.getElementById('film'),v=d.querySelector('video'),b=d.querySelector('button'),next=d.querySelector('#nextFilm');
+ function route(){
+   const i=films.findIndex(x=>'#'+x[0]===location.hash);
+   if(i<0){if(d.open)d.close();return}
+   const [key,title,en,ru]=films[i],after=films[(i+1)%films.length];
+   let russian=document.documentElement.lang==='ru';
+   try{russian=localStorage.getItem('portfolio-lang')==='ru'}catch{}
+   d.querySelector('h2').textContent=title;
+   d.querySelector('p').textContent=russian?ru:en;
+   b.setAttribute('aria-label',russian?'Закрыть':'Close');
+   next.href='#'+after[0]; next.textContent=(russian?'Далее / ':'Next / ')+after[1];
+   v.pause();v.poster='covers/'+key+'.jpg';v.src='media/'+key+'.mp4';v.loop=i>0;
+   if(!d.open)d.showModal();
+ }
+ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();if(films.some(f=>'#'+f[0]===location.hash))history.replaceState(null,'',location.pathname+location.search)});
+ b.onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d&&e.target.getBoundingClientRect().top>e.clientY)d.close()};
+ addEventListener('hashchange',route);route();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ============================================================
    КЕЙСЫ — Behance psshamshin40c8.  Добавить кейс = одна строка.
    ============================================================ */
 const PROJECTS=[
+  {t:"Showreel 2026", tags:["AI","MOTION","CGI"], role:"SELECTED WORK  /  00:32", href:"#showreel", img:"covers/showreel.jpg"},
+  {t:"WB Books", tags:["AI VIDEO","BOOKS"], role:"ART DIRECTION / COMPOSITING", href:"#books", img:"covers/books.jpg"},
+  {t:"WB Bank & Myteam", tags:["LIVE","MOTION"], role:"STAGE & PRESENTATION DESIGN", href:"#stage", img:"covers/stage.jpg"},
+  {t:"The Wardrobe", tags:["CAMPAIGN","PRODUCT"], role:"SEASONAL MOTION", href:"#wardrobe", img:"covers/wardrobe.jpg"},
   {t:"Vissol CGI Commercial", tags:["CGI","AUTOMOTIVE","3D"], role:"CONCEPT / MODELING / MOTION", href:"https://www.behance.net/gallery/252102249/Vissol-CGI-Commercial", img:"covers/252102249.jpg"},
   {t:"WB Bank Business", tags:["FINTECH","MOTION","3D"], role:"3D DESIGN / MOTION", href:"https://www.behance.net/gallery/251837117/WB-Bank-Business-Motion-3D-Advertising", img:"covers/251837117.jpg"},
   {t:"WB Auto", tags:["AUTOMOTIVE","3D"], role:"NAKED-EYE 3D", href:"https://www.behance.net/gallery/225859651/WB-Auto", img:"covers/225859651.png"},
@@ -529,7 +577,7 @@ function move(e){
 }
 function up(e){if(!dragging)return;dragging=false;cv.classList.remove('grab');
   try{cv.releasePointerCapture(e.pointerId);}catch(_){}
-  if(moved<0.02){const m=pick(e);if(m)window.open(PROJECTS[m.userData.pi].href,'_blank','noopener');}}
+  if(moved<0.02){const m=pick(e);if(m){const url=PROJECTS[m.userData.pi].href;if(url.startsWith('#'))location.hash=url;else window.open(url,'_blank','noopener');}}}
 cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
@@ -631,18 +679,18 @@ byId('wm').onclick=()=>decode(byId('wmName'),'PASHA SHAMSHIN');
 const I18N={
   en:{
     contact:'Contact ↗',work:'Work',about:'About',findme:'Get in touch',hint:'Drag in any direction',
-    grid:'Grid view',list:'List view',reel:'WB Bank reel',
-    bio1:'I’m Pasha, an AI motion designer and CGI artist. I make product films, digital billboards and visuals for live events.',
-    bio2:'I use generative AI to turn a brief into storyboards and video. When a product needs to look exactly right, I build it in 3D and control the lighting, materials and camera. I automate repetitive work so I can spend more time on the shots.',
-    bio3:'My work ranges from a forged wheel for Vissol to a family of 3D objects for 10+ WB Bank products. I’ve also worked on team projects for MTS, Ozon and Beeline.',
+    grid:'Grid view',list:'List view',reel:'Showreel',
+    bio1:'I’m Pasha Shamshin. I lead motion projects at Wildberries & Russ and make films for brands, outdoor screens and live events.',
+    bio2:'For WB Books, I direct AI-generated scenes around real book covers. I plan the camera move in a storyboard, then composite the original artwork so the type stays sharp.',
+    bio3:'I’ve designed motion for WB Bank, built animated presentations for executives and worked with teams on projects for MTS, Ozon and Beeline. I’m also helping automate outdoor video production across screen formats.',
     caps:['AI video','Storyboards','3D motion','DOOH','Automation']
   },
   ru:{
     contact:'Контакты ↗',work:'Работы',about:'Обо мне',findme:'Связаться со мной',hint:'Тяни в любую сторону',
-    grid:'Вид плиткой',list:'Вид лентой',reel:'Рил WB Банка',
-    bio1:'Я Паша Шамшин, AI-моушн-дизайнер и CGI-художник. Создаю продуктовые ролики, цифровую наружную рекламу и графику для мероприятий.',
-    bio2:'С помощью ИИ превращаю бриф в раскадровку и генерирую видео. Когда важно точно показать продукт, моделирую его в 3D, настраиваю свет, материалы и камеру. Автоматизирую повторяющиеся операции, чтобы больше времени уделять самому кадру.',
-    bio3:'Среди моих работ — ролик о кованом диске Vissol и серия 3D-объектов для 10+ продуктов WB Банка. Участвовал в командных проектах для МТС, Ozon и Билайна.',
+    grid:'Вид плиткой',list:'Вид лентой',reel:'Шоурил',
+    bio1:'Я Паша Шамшин. Веду моушн-проекты в Wildberries & Russ. Придумываю и собираю ролики для брендов, наружной рекламы и мероприятий.',
+    bio2:'В WB Книгах строю сцену вокруг обложки. Задаю движение камеры в раскадровке, генерирую окружение с помощью ИИ и возвращаю в кадр оригинал обложки, чтобы сохранить шрифт и детали.',
+    bio3:'Делаю имиджевую графику для WB Банка и анимированные презентации для руководителей. В команде работал над проектами МТС, Ozon и Билайна. Сейчас участвую в автоматизации производства наружной видеорекламы под разные форматы экранов.',
     caps:['AI-видео','Раскадровка','3D-анимация','DOOH','Автоматизация']
   }
 };
@@ -718,7 +766,7 @@ dragToggle(vtEl,vtEl.querySelector('.vt-thumb'),[vtGrid,vtList],true,viewPick);
 function buildFeed(){
   const w=byId('feedList');
   PROJECTS.forEach(p=>{
-    const a=document.createElement('a');a.className='frow';a.href=p.href;a.target='_blank';a.rel='noopener';
+    const a=document.createElement('a');a.className='frow';a.href=p.href;a.target=p.href.startsWith('#')?'_self':'_blank';a.rel='noopener';
     a.innerHTML=`<img class="fthumb" src="${p.img}" alt="" loading="lazy">
       <span class="fmeta"><span class="ft">${p.t}</span><span class="ftags">${p.tags.join(' · ')}</span>
       <span class="fv">${p.role || ''}</span></span>`;
