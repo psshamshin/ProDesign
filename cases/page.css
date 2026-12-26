@@ -46,3 +46,4 @@
  #film .further{padding-top:25px}#film .further img{width:28%}
  #film #chapters{justify-content:flex-start}
 }
+#film .spread.cols-16{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:720px){#film .spread.cols-16{grid-template-columns:repeat(2,minmax(0,1fr))}}
