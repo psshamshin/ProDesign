@@ -206,28 +206,8 @@
   }
   @media(max-width:380px){.brand .logo{display:none}.actions .pill{font-size:9px;padding:8px}.actions{right:8px}.brand{left:8px}.actions .pill{letter-spacing:0;padding:8px 6px}.about .profile-head{gap:11px}.about .sub{font-size:9px}.about .photo{width:55px;height:55px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#film {margin:auto;background:#0a0b0d;color:#ecede9;border:0;width:min(95vw,1460px);max-width:100%;max-height:96dvh;padding:0 2vw 20px;font-family:"Space Grotesk",sans-serif;overscroll-behavior:contain}
-#film::backdrop{background:rgba(5,6,8,.95)}
-#film .bar,#film footer{display:flex;gap:14px;align-items:center;justify-content:space-between}
-#film .bar{padding:9px 0}
-#film h2{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em}
-#film button{border:0;background:transparent;color:inherit;font:32px/1 sans-serif;width:44px;height:44px}
-#film video{display:block;width:100%;max-height:calc(95dvh - 180px);object-fit:contain;aspect-ratio:16/9;background:#000}
-#film footer{margin-top:16px;flex-wrap:wrap}
-#film p{max-width:62ch;line-height:1.45;font-size:clamp(15px,1.25vw,19px)}
-#film a{color:#c2ff50;text-decoration:none;padding:9px 0;font-weight:600}
-#film #bank{color:#eee;font-size:14px}
-@media(max-width:620px){#film{width:98vw;padding:0 12px 12px}#film footer{gap:6px 12px}#film p{width:100%}#film a{font-size:14px}}
-@media(max-height:500px){#film video{max-height:70dvh}#film .bar{padding:0}}
-#film {overflow:auto}
-#film video{max-height:calc(95dvh - 205px);aspect-ratio:auto;min-height:110px}
-#film[data-film=showreel] video{aspect-ratio:16/9}
-#chapters:not([hidden]){display:flex;flex-flow:row wrap;gap:4px 20px;margin-top:12px}
-#film #chapters button{font:500 14px/1.35 "Space Grotesk",sans-serif;color:#babcbe;width:auto;height:auto;padding:7px 0;border-bottom:1px solid transparent}
-#film #chapters button:is(.now,:hover,:focus-visible){color:#c2ff50;border-color:currentColor}
-@media(max-width:600px){#film video{max-height:55dvh}#film #chapters button{font-size:13px}#chapters:not([hidden]){gap:1px 14px}#film footer{margin-top:12px}#film .bar h2{font-size:21px}}
-@media(max-height:500px){#film video{max-height:68dvh}}
 </style>
+<link rel="stylesheet" href="cases/page.css?v=4">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -317,55 +297,8 @@
       </div>
     </div>
   </div>
-<dialog id="film" aria-labelledby="filmTitle">
-  <div class="bar"><h2 id="filmTitle"></h2><button type="button" aria-label="Close">×</button></div>
-  <video controls playsinline preload="metadata"></video>
-  <div id="chapters"></div>
-  <footer><p></p><a id="bank" href="https://vimeo.com/1206288566" target="_blank" rel="noopener">WB Bank / Vimeo</a><a id="nextFilm"></a></footer>
-</dialog>
-<script>
-(()=>{
- const films=[["showreel", "Showreel 2026", "32 seconds of motion identities, 3D animation and AI video. Jump to a chapter to see the work in context.", "32 секунды айдентики, 3D-анимации и AI-видео. Можно сразу перейти к нужному фрагменту."], ["events", "Ecom Day", "A wave of dots carries the Ecom Day identity across a wide stage screen.", "Точки собираются в волну и ведут взгляд вдоль экрана Ecom Day."], ["fbw", "FBW", "The circular mark breaks into simple shapes. The same timing carries into the product cards.", "Собрал знак из простых фигур. Повторил ритм его движения в карточках способов поставки."], ["research", "WB Research", "A violet glow contracts into a single point, then opens into a new scene for the research team.", "Фиолетовое свечение собирается в точку и раскрывает следующую сцену презентации."], ["wardrobe", "The Wardrobe", "A locked camera and a wardrobe that reveals one outfit at a time. I used the doors as a cut between looks.", "Камера остается на месте. Дверцы шкафа закрывают кадр на стыке, и на свет выходит другая модель."], ["books", "WB Books", "Three original book covers framed by AI-generated scenes. I directed the camera movement and composited the final artwork.", "Три книги в разных мирах. Я задал движение камеры в раскадровке и соединил обложки с ИИ-сценами."], ["palette", "Palette", "Six colours turn into six books. I planned each reveal around the colour of the cover.", "Шесть цветов превращаются в шесть книг. Для каждого перехода я подобрал краску в тон обложке."], ["cover", "Winter Edition", "I generated the moving background in Seedance and composited the cover separately to preserve the original lettering.", "В Seedance я сгенерировал движение снега и света. Обложку добавил отдельно, чтобы сохранить иллюстрацию и шрифт."], ["billboard", "WB Bank / DOOH", "The hand reaches past the billboard frame. I kept the offer fixed so it remains readable as the card advances.", "Карта выходит за рамку билборда. Я оставил текст неподвижным, чтобы он читался в момент движения."], ["stage", "WB Bank & Myteam", "Mirrored LED screens for WB Bank and a sequence from my animated presentation for an executive talk.", "Два синхронных экрана для WB Банка и графика из моей анимированной презентации для выступления руководителя."], ["sport", "WB Sport", "I animated a stack of coloured switches to introduce the sports section in the app.", "Для запуска спортивного раздела собрал анимацию из цветных переключателей."], ["kinetics", "Camera Array", "A personal 3D study. A single moving object triggers a wave of turns across a grid of cameras.", "Личный 3D-проект. Камеры одна за другой поворачиваются вслед за шаром."]];
- const d=document.getElementById('film'),v=d.querySelector('video'),b=d.querySelector('button'),next=d.querySelector('#nextFilm');
- function route(){
-   const i=films.findIndex(x=>'#'+x[0]===location.hash);
-   if(i<0){if(d.open)d.close();return}
-   const [key,title,en,ru]=films[i],after=films[(i+1)%films.length];
-   let russian=document.documentElement.lang==='ru';
-   try{russian=localStorage.getItem('portfolio-lang')==='ru'}catch{}
-   d.querySelector('h2').textContent=title;
-   d.querySelector('p').textContent=russian?ru:en;
-   b.setAttribute('aria-label',russian?'Закрыть':'Close');
-   next.href='#'+after[0]; next.textContent=(russian?'Далее / ':'Next / ')+after[1];
-   const chapters=d.querySelector('#chapters');
-   chapters.replaceChildren();
-   chapters.hidden=i!==0;
-   if(!i){
-    const labels=russian?['События','Графика','3D','AI-видео','Наружка','Сцена','Продукт']:['Events','Identity','CGI','AI video','Outdoor','Stage','Product'];
-    chapters.setAttribute('aria-label',russian?'Фрагменты':'Chapters');
-    [0,2.5,8,11,15.5,17.5,22.5].forEach((time,j)=>{
-     const btn=document.createElement('button');btn.type='button';
-     btn.textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' '+labels[j];
-     btn.dataset.cue=time;btn.onclick=()=>{v.currentTime=time;v.play().catch(()=>{});};
-     chapters.appendChild(btn)
-    });
-   }
-   const link=d.querySelector('#bank'),isBank=key==='stage'||key==='billboard';
-   link.href=isBank?'https://vimeo.com/1206288566':'https://www.behance.net/gallery/259957815/AI-3D-Motion-Showreel-2026';
-   link.textContent=isBank?'WB Bank / Vimeo':(russian?'Проект на Behance':'View on Behance');
-   d.dataset.film=key;
-   v.ontimeupdate=()=>{let index=-1;Array.from(chapters.children).forEach((el,k)=>{if(v.currentTime>=Number(el.dataset.cue))index=k});
-    Array.from(chapters.children).forEach((el,k)=>el.classList.toggle('now',index===k))};
-   v.pause();v.poster='covers/'+key+'.jpg?v=2';v.src='media/'+key+'.mp4?v=3';v.loop=i>0;v.muted=i>0;
-   if(i>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
-   if(!d.open)d.showModal();d.scrollTop=0;
- }
- d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();if(films.some(f=>'#'+f[0]===location.hash))history.replaceState(null,'',location.pathname+location.search)});
- b.onclick=()=>d.close();
- d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()};
- addEventListener('hashchange',route);route();
-})();
-</script>
+<dialog id="film" aria-labelledby="filmTitle"></dialog>
+<script src="cases/app.js?v=4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ============================================================
@@ -373,10 +306,10 @@
    ============================================================ */
 const PROJECTS=[
   {t:"Showreel 2026", tags:["AI","MOTION","CGI"], role:"SELECTED WORK  /  00:32", href:"#showreel", img:"covers/showreel.jpg?v=2"},
-  {t:"Vissol CGI Commercial", tags:["CGI","AUTOMOTIVE","3D"], role:"CONCEPT / MODELING / MOTION", href:"https://www.behance.net/gallery/252102249/Vissol-CGI-Commercial", img:"covers/252102249.jpg"},
-  {t:"WB Bank Business", tags:["FINTECH","MOTION","3D"], role:"3D DESIGN / MOTION", href:"https://www.behance.net/gallery/251837117/WB-Bank-Business-Motion-3D-Advertising", img:"covers/251837117.jpg"},
+  {t:"Vissol CGI Commercial", tags:["CGI","AUTOMOTIVE","3D"], role:"CONCEPT / MODELING / MOTION", href:"#vissol", img:"covers/252102249.jpg"},
+  {t:"WB Bank Business", tags:["FINTECH","MOTION","3D"], role:"3D DESIGN / MOTION", href:"#bank", img:"covers/251837117.jpg"},
   {t:"Ecom Day", tags:["EVENT", "MOTION"], role:"IDENTITY / MOTION", href:"#events", img:"covers/events.jpg"},
-  {t:"WB Auto", tags:["AUTOMOTIVE","3D"], role:"NAKED-EYE 3D", href:"https://www.behance.net/gallery/225859651/WB-Auto", img:"covers/225859651.png"},
+  {t:"WB Auto", tags:["AUTOMOTIVE","3D"], role:"NAKED-EYE 3D", href:"#auto", img:"covers/225859651.png"},
   {t:"FBW", tags:["PRODUCT", "2D"], role:"MOTION SYSTEM", href:"#fbw", img:"covers/fbw.jpg"},
   {t:"WB Books", tags:["AI VIDEO","BOOKS"], role:"ART DIRECTION / COMPOSITING", href:"#books", img:"covers/books.jpg?v=2"},
   {t:"WB Bank & Myteam", tags:["LIVE","MOTION"], role:"STAGE & PRESENTATION DESIGN", href:"#stage", img:"covers/stage.jpg?v=2"},
@@ -387,12 +320,12 @@ const PROJECTS=[
   {t:"Winter Edition", tags:["WB BOOKS", "VFX"], role:"AI VIDEO / COMPOSITING", href:"#cover", img:"covers/cover.jpg"},
   {t:"WB Sport", tags:["APP", "2D"], role:"LAUNCH MOTION", href:"#sport", img:"covers/sport.jpg"},
   {t:"Camera Array", tags:["3D", "LOOP"], role:"CGI / ANIMATION", href:"#kinetics", img:"covers/kinetics.jpg"},
-  {t:"Museum Night", tags:["INSTALLATION","MOTION"], role:"LIGHTING / MATERIALS", href:"https://www.behance.net/gallery/216413897/Museum-Night-Screen-Saver", img:"covers/216413897.png"},
-  {t:"Russ × Wildberries", tags:["EVENT","3D"], role:"EVENT VISUALS", href:"https://www.behance.net/gallery/208283981/Russ-Wildberries-Stand-design-for-EEF-2024", img:"covers/208283981.png"},
-  {t:"Cartoon Character", tags:["CHARACTER","3D"], role:"CHARACTER DESIGN", href:"https://www.behance.net/gallery/200220881/3D-Cartoon-Character-Design", img:"covers/200220881.png"},
-  {t:"Porsche 911 RS", tags:["AUTOMOTIVE","3D"], role:"CGI / LIGHTING", href:"https://www.behance.net/gallery/188744311/Porsche-911-Carrera-RS", img:"covers/188744311.png"},
-  {t:"3D MyBid", tags:["BRANDING","3D"], role:"3D ILLUSTRATION", href:"https://www.behance.net/gallery/200143495/3D-MyBid", img:"covers/200143495.png"},
-  {t:"Sneakers Concept", tags:["PRODUCT","3D"], role:"PRODUCT VISUALS", href:"https://www.behance.net/gallery/188746101/Sneakers-Concept", img:"covers/188746101.png"},
+  {t:"Museum Night", tags:["INSTALLATION","MOTION"], role:"LIGHTING / MATERIALS", href:"#museum", img:"covers/216413897.png"},
+  {t:"Russ × Wildberries", tags:["EVENT","3D"], role:"EVENT VISUALS", href:"#eef", img:"covers/208283981.png"},
+  {t:"Cartoon Character", tags:["CHARACTER","3D"], role:"CHARACTER DESIGN", href:"#character", img:"covers/200220881.png"},
+  {t:"Porsche 911 RS", tags:["AUTOMOTIVE","3D"], role:"CGI / LIGHTING", href:"#porsche", img:"covers/188744311.png"},
+  {t:"3D MyBid", tags:["BRANDING","3D"], role:"3D ILLUSTRATION", href:"#mybid", img:"covers/200143495.png"},
+  {t:"Sneakers Concept", tags:["PRODUCT","3D"], role:"PRODUCT VISUALS", href:"#sneakers", img:"covers/188746101.png"},
   {t:"Beeline Report", tags:["EDITORIAL","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/151692879/Beeline-covid-report", img:"covers/151692879.png"},
   {t:"MTS Job", tags:["BRANDING","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/160132845/MTS-Job", img:"covers/160132845.png"},
   {t:"OzonTech", tags:["BRANDING","3D"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/155197363/OzonTech", img:"covers/155197363.png"},
