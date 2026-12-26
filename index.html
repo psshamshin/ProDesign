@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Pasha Shamshin — AI Motion Designer &amp; CGI Artist</title>
+<title>Pasha Shamshin | Motion Design, CGI &amp; Art Direction</title>
 <meta name="description" content="Pasha Shamshin designs motion for brands, digital billboards and live events. AI video, 3D animation and CGI. Selected work for Vissol, WB Bank and Wildberries." />
-<meta property="og:title" content="Pasha Shamshin — AI Motion Designer &amp; CGI Artist" />
+<meta property="og:title" content="Pasha Shamshin | Motion Design, CGI &amp; Art Direction" />
 <meta property="og:image" content="https://psshamshin.ru/covers/showreel.jpg?v=2" />
 <meta property="og:description" content="AI video, product animation and CGI for brands and large-format displays." />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -219,6 +219,14 @@
 #film #bank{color:#eee;font-size:14px}
 @media(max-width:620px){#film{width:98vw;padding:0 12px 12px}#film footer{gap:6px 12px}#film p{width:100%}#film a{font-size:14px}}
 @media(max-height:500px){#film video{max-height:70dvh}#film .bar{padding:0}}
+#film {overflow:auto}
+#film video{max-height:calc(95dvh - 205px);aspect-ratio:auto;min-height:110px}
+#film[data-film=showreel] video{aspect-ratio:16/9}
+#chapters:not([hidden]){display:flex;flex-flow:row wrap;gap:4px 20px;margin-top:12px}
+#film #chapters button{font:500 14px/1.35 "Space Grotesk",sans-serif;color:#babcbe;width:auto;height:auto;padding:7px 0;border-bottom:1px solid transparent}
+#film #chapters button:is(.now,:hover,:focus-visible){color:#c2ff50;border-color:currentColor}
+@media(max-width:600px){#film video{max-height:55dvh}#film #chapters button{font-size:13px}#chapters:not([hidden]){gap:1px 14px}#film footer{margin-top:12px}#film .bar h2{font-size:21px}}
+@media(max-height:500px){#film video{max-height:68dvh}}
 </style>
 </head>
 <body>
@@ -312,15 +320,12 @@
 <dialog id="film" aria-labelledby="filmTitle">
   <div class="bar"><h2 id="filmTitle"></h2><button type="button" aria-label="Close">×</button></div>
   <video controls playsinline preload="metadata"></video>
+  <div id="chapters"></div>
   <footer><p></p><a id="bank" href="https://vimeo.com/1206288566" target="_blank" rel="noopener">WB Bank / Vimeo</a><a id="nextFilm"></a></footer>
 </dialog>
 <script>
 (()=>{
- const films=[
- ['showreel','Showreel 2026','32 seconds of AI video, 3D product films and motion for outdoor screens and live events.','32 секунды работ с ИИ, продуктовой 3D-анимации, наружной рекламы и графики для сцены.'],
- ['books','WB Books','Three covers, three worlds. I combined AI-generated motion with the original artwork to keep each title legible.','Три книги, три мира. Я совместил сгенерированные с помощью ИИ сцены с оригиналами обложек, чтобы сохранить читаемость названий.'],
- ['stage','WB Bank / Myteam','A mirrored animation for two stage screens, followed by a sequence rebuilt from my presentation artwork for public viewing.','Синхронная анимация для двух экранов WB Банка. Второй фрагмент я заново собрал из иллюстраций для выступления руководителя, убрав внутренние данные.'],
- ['wardrobe','The Wardrobe','One camera angle, a changing collection. Each outfit takes its turn in the light as the wardrobe opens.','Камера остается на месте. Дверцы открываются, свет внутри шкафа выделяет силуэт, а за ним появляется следующая модель.']];
+ const films=[["showreel", "Showreel 2026", "32 seconds of motion identities, 3D animation and AI video. Jump to a chapter to see the work in context.", "32 секунды айдентики, 3D-анимации и AI-видео. Можно сразу перейти к нужному фрагменту."], ["events", "Ecom Day", "A wave of dots carries the Ecom Day identity across a wide stage screen.", "Точки собираются в волну и ведут взгляд вдоль экрана Ecom Day."], ["fbw", "FBW", "The circular mark breaks into simple shapes. The same timing carries into the product cards.", "Собрал знак из простых фигур. Повторил ритм его движения в карточках способов поставки."], ["research", "WB Research", "A violet glow contracts into a single point, then opens into a new scene for the research team.", "Фиолетовое свечение собирается в точку и раскрывает следующую сцену презентации."], ["wardrobe", "The Wardrobe", "A locked camera and a wardrobe that reveals one outfit at a time. I used the doors as a cut between looks.", "Камера остается на месте. Дверцы шкафа закрывают кадр на стыке, и на свет выходит другая модель."], ["books", "WB Books", "Three original book covers framed by AI-generated scenes. I directed the camera movement and composited the final artwork.", "Три книги в разных мирах. Я задал движение камеры в раскадровке и соединил обложки с ИИ-сценами."], ["palette", "Palette", "Six colours turn into six books. I planned each reveal around the colour of the cover.", "Шесть цветов превращаются в шесть книг. Для каждого перехода я подобрал краску в тон обложке."], ["cover", "Winter Edition", "I generated the moving background in Seedance and composited the cover separately to preserve the original lettering.", "В Seedance я сгенерировал движение снега и света. Обложку добавил отдельно, чтобы сохранить иллюстрацию и шрифт."], ["billboard", "WB Bank / DOOH", "The hand reaches past the billboard frame. I kept the offer fixed so it remains readable as the card advances.", "Карта выходит за рамку билборда. Я оставил текст неподвижным, чтобы он читался в момент движения."], ["stage", "WB Bank & Myteam", "Mirrored LED screens for WB Bank and a sequence from my animated presentation for an executive talk.", "Два синхронных экрана для WB Банка и графика из моей анимированной презентации для выступления руководителя."], ["sport", "WB Sport", "I animated a stack of coloured switches to introduce the sports section in the app.", "Для запуска спортивного раздела собрал анимацию из цветных переключателей."], ["kinetics", "Camera Array", "A personal 3D study. A single moving object triggers a wave of turns across a grid of cameras.", "Личный 3D-проект. Камеры одна за другой поворачиваются вслед за шаром."]];
  const d=document.getElementById('film'),v=d.querySelector('video'),b=d.querySelector('button'),next=d.querySelector('#nextFilm');
  function route(){
    const i=films.findIndex(x=>'#'+x[0]===location.hash);
@@ -332,8 +337,28 @@
    d.querySelector('p').textContent=russian?ru:en;
    b.setAttribute('aria-label',russian?'Закрыть':'Close');
    next.href='#'+after[0]; next.textContent=(russian?'Далее / ':'Next / ')+after[1];
-   v.pause();v.poster='covers/'+key+'.jpg?v=2';v.src='media/'+key+'.mp4';v.loop=i>0;
-   if(!d.open)d.showModal();
+   const chapters=d.querySelector('#chapters');
+   chapters.replaceChildren();
+   chapters.hidden=i!==0;
+   if(!i){
+    const labels=russian?['События','Графика','3D','AI-видео','Наружка','Сцена','Продукт']:['Events','Identity','CGI','AI video','Outdoor','Stage','Product'];
+    chapters.setAttribute('aria-label',russian?'Фрагменты':'Chapters');
+    [0,2.5,8,11,15.5,17.5,22.5].forEach((time,j)=>{
+     const btn=document.createElement('button');btn.type='button';
+     btn.textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' '+labels[j];
+     btn.dataset.cue=time;btn.onclick=()=>{v.currentTime=time;v.play().catch(()=>{});};
+     chapters.appendChild(btn)
+    });
+   }
+   const link=d.querySelector('#bank'),isBank=key==='stage'||key==='billboard';
+   link.href=isBank?'https://vimeo.com/1206288566':'https://www.behance.net/gallery/259957815/AI-3D-Motion-Showreel-2026';
+   link.textContent=isBank?'WB Bank / Vimeo':(russian?'Проект на Behance':'View on Behance');
+   d.dataset.film=key;
+   v.ontimeupdate=()=>{let index=-1;Array.from(chapters.children).forEach((el,k)=>{if(v.currentTime>=Number(el.dataset.cue))index=k});
+    Array.from(chapters.children).forEach((el,k)=>el.classList.toggle('now',index===k))};
+   v.pause();v.poster='covers/'+key+'.jpg?v=2';v.src='media/'+key+'.mp4?v=3';v.loop=i>0;v.muted=i>0;
+   if(i>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});
+   if(!d.open)d.showModal();d.scrollTop=0;
  }
  d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();if(films.some(f=>'#'+f[0]===location.hash))history.replaceState(null,'',location.pathname+location.search)});
  b.onclick=()=>d.close();
@@ -348,12 +373,20 @@
    ============================================================ */
 const PROJECTS=[
   {t:"Showreel 2026", tags:["AI","MOTION","CGI"], role:"SELECTED WORK  /  00:32", href:"#showreel", img:"covers/showreel.jpg?v=2"},
-  {t:"WB Books", tags:["AI VIDEO","BOOKS"], role:"ART DIRECTION / COMPOSITING", href:"#books", img:"covers/books.jpg?v=2"},
-  {t:"WB Bank & Myteam", tags:["LIVE","MOTION"], role:"STAGE & PRESENTATION DESIGN", href:"#stage", img:"covers/stage.jpg?v=2"},
-  {t:"The Wardrobe", tags:["CAMPAIGN","PRODUCT"], role:"SEASONAL MOTION", href:"#wardrobe", img:"covers/wardrobe.jpg"},
   {t:"Vissol CGI Commercial", tags:["CGI","AUTOMOTIVE","3D"], role:"CONCEPT / MODELING / MOTION", href:"https://www.behance.net/gallery/252102249/Vissol-CGI-Commercial", img:"covers/252102249.jpg"},
   {t:"WB Bank Business", tags:["FINTECH","MOTION","3D"], role:"3D DESIGN / MOTION", href:"https://www.behance.net/gallery/251837117/WB-Bank-Business-Motion-3D-Advertising", img:"covers/251837117.jpg"},
+  {t:"Ecom Day", tags:["EVENT", "MOTION"], role:"IDENTITY / MOTION", href:"#events", img:"covers/events.jpg"},
   {t:"WB Auto", tags:["AUTOMOTIVE","3D"], role:"NAKED-EYE 3D", href:"https://www.behance.net/gallery/225859651/WB-Auto", img:"covers/225859651.png"},
+  {t:"FBW", tags:["PRODUCT", "2D"], role:"MOTION SYSTEM", href:"#fbw", img:"covers/fbw.jpg"},
+  {t:"WB Books", tags:["AI VIDEO","BOOKS"], role:"ART DIRECTION / COMPOSITING", href:"#books", img:"covers/books.jpg?v=2"},
+  {t:"WB Bank & Myteam", tags:["LIVE","MOTION"], role:"STAGE & PRESENTATION DESIGN", href:"#stage", img:"covers/stage.jpg?v=2"},
+  {t:"WB Research", tags:["BRAND", "2D"], role:"MOTION DESIGN", href:"#research", img:"covers/research.jpg"},
+  {t:"The Wardrobe", tags:["CAMPAIGN","PRODUCT"], role:"SEASONAL MOTION", href:"#wardrobe", img:"covers/wardrobe.jpg"},
+  {t:"WB Bank / DOOH", tags:["3:1", "OUTDOOR"], role:"AI VIDEO / COMPOSITING", href:"#billboard", img:"covers/billboard.jpg"},
+  {t:"Palette", tags:["WB BOOKS", "AI"], role:"CONCEPT / AI VIDEO", href:"#palette", img:"covers/palette.jpg"},
+  {t:"Winter Edition", tags:["WB BOOKS", "VFX"], role:"AI VIDEO / COMPOSITING", href:"#cover", img:"covers/cover.jpg"},
+  {t:"WB Sport", tags:["APP", "2D"], role:"LAUNCH MOTION", href:"#sport", img:"covers/sport.jpg"},
+  {t:"Camera Array", tags:["3D", "LOOP"], role:"CGI / ANIMATION", href:"#kinetics", img:"covers/kinetics.jpg"},
   {t:"Museum Night", tags:["INSTALLATION","MOTION"], role:"LIGHTING / MATERIALS", href:"https://www.behance.net/gallery/216413897/Museum-Night-Screen-Saver", img:"covers/216413897.png"},
   {t:"Russ × Wildberries", tags:["EVENT","3D"], role:"EVENT VISUALS", href:"https://www.behance.net/gallery/208283981/Russ-Wildberries-Stand-design-for-EEF-2024", img:"covers/208283981.png"},
   {t:"Cartoon Character", tags:["CHARACTER","3D"], role:"CHARACTER DESIGN", href:"https://www.behance.net/gallery/200220881/3D-Cartoon-Character-Design", img:"covers/200220881.png"},
@@ -368,7 +401,7 @@ const PROJECTS=[
   {t:"Back to School", tags:["MOTION","CONCEPT"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/160114915/Back-to-school", img:"covers/160114915.png"},
   {t:"Crossball", tags:["CONCEPT","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/158718139/Crossball", img:"covers/158718139.png"},
   {t:"Ozon Care", tags:["BRANDING","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/156607413/Ozon-Care", img:"covers/156607413.png"},
-  {t:"MTS Balance", tags:["BRANDING","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/155598873/MTS-Balance", img:"covers/155598873.png"},
+  {t:"MTS Balance", tags:["BRANDING","MOTION"], role:"TEAM PROJECT", href:"https://www.behance.net/gallery/155598873/MTS-Balance", img:"covers/155598873.png"}
 ];
 const N=PROJECTS.length;
 
@@ -376,7 +409,7 @@ const N=PROJECTS.length;
 /* ===== TUNING KNOBS (для тебя; правятся числом) ===== */
 const BEND=1.12;     // изгиб сферы (>0 = мы внутри; <0 = наружу)
 const CURVE=1.62;    // натяжение сетки на шар
-const ZOOM=1.5;      // приближение камеры
+const ZOOM=1.43;      // приближение камеры
 const EASE=0.085;    // плавность следования за свайпом
 const FRICTION=0.93; // инерция
 const SNAP=0.08;     // прилипание к сетке
@@ -428,7 +461,7 @@ function pill(ctx,txt,x,y){
 }
 function labels(ctx,p,i){
   ctx.textBaseline='alphabetic';
-  ctx.fillStyle='#ECEDE9';ctx.font='500 29px "Space Grotesk",sans-serif';ctx.fillText(p.t,PAD,MMY-26);
+  ctx.fillStyle='#ECEDE9';ctx.font='500 29px "Space Grotesk",sans-serif';ctx.fillText(p.t,PAD,MMY-26,372);
   ctx.fillStyle='rgba(190,192,199,.98)';ctx.font='400 18px "Space Mono",monospace';
   ctx.textAlign='right';ctx.fillText(p.role || '',TW-PAD,MMY-28,335);ctx.textAlign='left';
   let x=PAD;const y=MMY+MMH+24;for(const tg of p.tags)x=pill(ctx,tg,x,y);
@@ -516,33 +549,25 @@ function layout(){
   const dens = innerWidth>1400?5 : innerWidth>1100?4 : innerWidth>760?3 : 2;
   const visW=2*camZ*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*a, visH=visW/a;
   cellW=(visW/dens)*ZOOM; if(fine&&innerWidth>550) cellW*=0.88; cellH=cellW;
-  cols=Math.ceil(visW/cellW)+2; rows=Math.ceil(visH/cellH)+2;
-  rows=Math.max(rows,Math.ceil(N/cols));
-  blockW=cols*cellW; blockH=rows*cellH;
+  // One mesh per project. Rotate the composition in portrait to keep the hero row visible.
+  cols=a<1?5:6;rows=a<1?6:5;
+  cellW=cellH=Math.max(cellW,visW/(cols-1),visH/(rows-1));
+  blockW=cols*cellW;blockH=rows*cellH;
   PHX=(cols%2)?0:cellW/2; PHY=(rows%2)?0:cellH/2;
   R=Math.max(blockW,blockH)*0.72/CURVE;
 }
-/* раскладка: одинаковые проекты не соседствуют (8 направлений, включая диагонали, тороидально) */
+// A single period of the gallery. The four works around the reel cover four different disciplines.
+const EDIT=[
+  [19,10,16,24,12,26],
+  [18, 6, 3, 7,17,21],
+  [13, 1, 0, 2,11,23],
+  [15, 8, 4, 5,20,29],
+  [22,14, 9,25,28,27]
+];
 function assignTiles(rows,cols,N){
-  const cr=Math.floor((rows-1)/2), cc=Math.floor((cols-1)/2);
-  const positions=[];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-    const x=c-cc,y=r-cr;
-    // Lead with the reel and campaign work on the widest visible axis.
-    const score=x*x+y*y+(innerWidth<innerHeight?Math.abs(x):Math.abs(y))*.1;
-    positions.push({k:r*cols+c,score,dir:innerWidth<innerHeight?y:x});
-  }
-  positions.sort((a,b)=>a.score-b.score || b.dir-a.dir);
-  const tiles=Array(rows*cols);
-  for(const [i,{k}] of positions.entries()){
-    const occupied=new Set();
-    const r=Math.floor(k/cols),c=k%cols;
-    for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)
-      occupied.add(tiles[((r+y+rows)%rows)*cols+(c+x+cols)%cols]);
-    let id=i%N;
-    for(let n=0;n<N&&occupied.has(id);n++)id=(id+1)%N;
-    tiles[k]=id;
-  }
+  const tiles=rows===5?EDIT.flat():EDIT[0].flatMap((_,i)=>EDIT.map(row=>row[i]));
+  if(tiles.length!==N||new Set(tiles).size!==N||tiles.some(i=>i<0||i>=N))
+    throw new Error('Review gallery composition after changes');
   return tiles;
 }
 function build(){
@@ -551,6 +576,7 @@ function build(){
   if(geo)geo.dispose();
   geo=new THREE.PlaneGeometry(cellW,cellH,SEG,SEG);
   const tiles=assignTiles(rows,cols,N);
+  PROJECTS.forEach((_,i)=>makeTexture(i));
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
     const pi=tiles[r*cols+c];
     const mat=new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:{
@@ -562,7 +588,7 @@ function build(){
     scene.add(m);planes.push(m);
   }
   pump();
-  /* свежий проект закреплён в центре сетки — открываемся ровно на нём */
+  /* Start with the reel centered. */
   targetX=panX=PHX;targetY=panY=-PHY;vx=vy=0;
 }
 
@@ -580,7 +606,7 @@ function up(e){if(!dragging)return;dragging=false;cv.classList.remove('grab');
   try{cv.releasePointerCapture(e.pointerId);}catch(_){}
   if(moved<0.02){const m=pick(e);if(m){const url=PROJECTS[m.userData.pi].href;if(url.startsWith('#'))location.hash=url;else window.open(url,'_blank','noopener');}}}
 cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{dragging=false;cv.classList.remove('grab')});
 
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hovered=null;
 function pick(e){ndc.x=(e.clientX/innerWidth)*2-1;ndc.y=-(e.clientY/innerHeight)*2+1;
@@ -593,7 +619,7 @@ let hintGone=false;function hideHint(){if(hintGone)return;hintGone=true;const h=
 
 function frame(){
   requestAnimationFrame(frame);
-  if(!galleryActive) return;
+  if(!galleryActive||document.getElementById('film').open) return;
   if(!dragging){
     targetX+=vx; targetY+=vy; vx*=FRICTION; vy*=FRICTION;
     if(Math.abs(vx)<1e-4)vx=0; if(Math.abs(vy)<1e-4)vy=0;
@@ -621,7 +647,10 @@ let rzT;
 function resize(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
-  clearTimeout(rzT);rzT=setTimeout(build,150);
+  clearTimeout(rzT);rzT=setTimeout(()=>{
+    const x=Math.round((panX-PHX)/cellW),y=Math.round((panY+PHY)/cellH),flip=(cols===5)!==(innerWidth<innerHeight);
+    build();if(!flip){panX=targetX=PHX+x*cellW;panY=targetY=-PHY+y*cellH;}
+  },150);
 }
 addEventListener('resize',resize);
 
@@ -681,17 +710,17 @@ const I18N={
   en:{
     contact:'Contact ↗',work:'Work',about:'About',findme:'Get in touch',hint:'Drag in any direction',
     grid:'Grid view',list:'List view',reel:'Showreel',
-    bio1:'I’m Pasha Shamshin. I lead motion projects at Wildberries & Russ and make films for brands, outdoor screens and live events.',
-    bio2:'For WB Books, I direct AI-generated scenes around real book covers. I plan the camera move in a storyboard, then composite the original artwork so the type stays sharp.',
-    bio3:'I’ve designed motion for WB Bank, built animated presentations for executives and worked with teams on projects for MTS, Ozon and Beeline. I’m also helping automate outdoor video production across screen formats.',
-    caps:['AI video','Storyboards','3D motion','DOOH','Automation']
+    bio1:'I’m Pasha Shamshin. I lead motion projects at Wildberries & Russ, from the first storyboard to the final cut. I set the visual direction with the team and build the key shots myself.',
+    bio2:'For WB Bank I designed a 3D visual system for more than ten products. I also make graphics for live events, including SPIEF and KIT, and animate presentations for company executives.',
+    bio3:'My work combines 3D, compositing and AI video. I’m helping build a system to adapt a single master film to different outdoor screen formats.',
+    caps:['Art direction','AI video','Storyboards','3D motion','DOOH','Automation']
   },
   ru:{
     contact:'Контакты ↗',work:'Работы',about:'Обо мне',findme:'Связаться со мной',hint:'Тяни в любую сторону',
     grid:'Вид плиткой',list:'Вид лентой',reel:'Шоурил',
-    bio1:'Я Паша Шамшин. Веду моушн-проекты в Wildberries & Russ. Придумываю и собираю ролики для брендов, наружной рекламы и мероприятий.',
-    bio2:'В WB Книгах строю сцену вокруг обложки. Задаю движение камеры в раскадровке, генерирую окружение с помощью ИИ и возвращаю в кадр оригинал обложки, чтобы сохранить шрифт и детали.',
-    bio3:'Делаю имиджевую графику для WB Банка и анимированные презентации для руководителей. В команде работал над проектами МТС, Ozon и Билайна. Сейчас участвую в автоматизации производства наружной видеорекламы под разные форматы экранов.',
+    bio1:'Я Паша Шамшин. Веду моушн-проекты в Wildberries & Russ от раскадровки до монтажа. Вместе с командой определяю визуальный стиль и сам собираю ключевые сцены.',
+    bio2:'Для WB Банка разработал 3D-графику для десяти с лишним продуктов. Делаю анимацию для ПМЭФ и КИТ, готовлю презентации для выступлений руководителей.',
+    bio3:'Совмещаю 3D, композитинг и генеративное видео. Вместе с командой автоматизирую адаптацию наружной рекламы под разные форматы экранов.',
     caps:['AI-видео','Раскадровка','3D-анимация','DOOH','Автоматизация']
   }
 };
